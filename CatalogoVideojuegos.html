@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NEXTPLAY — Games 2026·2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #07070d;
+    --surface: #0f0f1a;
+    --surface2: #161625;
+    --card: #12121f;
+    --border: rgba(255,255,255,0.07);
+    --cyan: #00e5ff;
+    --pink: #ff2d78;
+    --violet: #8b5cf6;
+    --yellow: #ffd166;
+    --text: #dde1f0;
+    --muted: #6b7080;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'Syne', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── GRAIN OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: .4;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--violet); border-radius: 2px; }
+
+  /* ──────────────── NAV ──────────────── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(7,7,13,.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    letter-spacing: .1em;
+    background: linear-gradient(90deg, var(--cyan), var(--violet));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  .nav-tag {
+    font-family: var(--font-mono);
+    font-size: .65rem;
+    color: var(--muted);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .nav-counter {
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    color: var(--cyan);
+    background: rgba(0,229,255,.08);
+    border: 1px solid rgba(0,229,255,.2);
+    padding: .25rem .75rem;
+    border-radius: 999px;
+  }
+
+  /* ──────────────── HERO ──────────────── */
+  .hero {
+    position: relative;
+    padding: 7rem 3rem 5rem;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .18;
+    pointer-events: none;
+  }
+  .hero-glow.g1 { width: 600px; height: 400px; background: var(--cyan); top: -100px; left: -100px; }
+  .hero-glow.g2 { width: 500px; height: 500px; background: var(--pink); top: 0; right: -150px; }
+  .hero-glow.g3 { width: 400px; height: 300px; background: var(--violet); bottom: 0; left: 50%; }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: .5rem;
+    font-family: var(--font-mono); font-size: .7rem;
+    color: var(--cyan); letter-spacing: .15em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeUp .6s ease both;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 28px; height: 1px; background: var(--cyan);
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 10vw, 9rem);
+    line-height: .92;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    animation: fadeUp .6s .1s ease both;
+  }
+
+  .hero-title .line2 {
+    background: linear-gradient(90deg, var(--cyan) 0%, var(--violet) 50%, var(--pink) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  .hero-sub {
+    margin-top: 1.5rem;
+    max-width: 520px;
+    color: var(--muted);
+    font-size: .95rem;
+    line-height: 1.7;
+    animation: fadeUp .6s .2s ease both;
+  }
+
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 3rem;
+    animation: fadeUp .6s .3s ease both;
+  }
+
+  .stat-item { display: flex; flex-direction: column; }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2.8rem;
+    color: var(--cyan);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: .65rem;
+    color: var(--muted);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-top: .3rem;
+  }
+
+  /* ──────────────── FILTERS ──────────────── */
+  .filter-bar {
+    padding: 1.5rem 3rem 0;
+    display: flex; flex-wrap: wrap; gap: .75rem;
+    animation: fadeUp .5s .4s ease both;
+  }
+
+  .filter-btn {
+    font-family: var(--font-mono);
+    font-size: .7rem; letter-spacing: .1em; text-transform: uppercase;
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: .45rem 1rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .filter-btn:hover { border-color: var(--violet); color: var(--violet); }
+  .filter-btn.active {
+    background: var(--violet);
+    border-color: var(--violet);
+    color: #fff;
+  }
+
+  .search-wrap {
+    margin-left: auto;
+    position: relative;
+  }
+  .search-wrap::before {
+    content: '⌕';
+    position: absolute; left: .9rem; top: 50%; transform: translateY(-50%);
+    color: var(--muted); font-size: 1rem; pointer-events: none;
+  }
+  #search {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: .8rem;
+    padding: .45rem 1rem .45rem 2.2rem;
+    border-radius: 999px;
+    outline: none;
+    width: 200px;
+    transition: border-color .2s, width .3s;
+  }
+  #search:focus { border-color: var(--cyan); width: 260px; }
+  #search::placeholder { color: var(--muted); }
+
+  /* ──────────────── SECTION HEADER ──────────────── */
+  .section-header {
+    padding: 3rem 3rem 1.5rem;
+    display: flex; align-items: baseline; gap: 1rem;
+  }
+  .section-label {
+    font-family: var(--font-display);
+    font-size: 1.8rem; letter-spacing: .05em;
+    text-transform: uppercase;
+  }
+  .section-count {
+    font-family: var(--font-mono);
+    font-size: .7rem; color: var(--muted);
+  }
+
+  /* ──────────────── GRID ──────────────── */
+  .games-grid {
+    padding: 0 3rem 4rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  /* ──────────────── CARD ──────────────── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+    animation: cardIn .4s ease both;
+    cursor: default;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(139,92,246,.35);
+    box-shadow: 0 20px 50px rgba(0,0,0,.5), 0 0 30px rgba(139,92,246,.1);
+  }
+
+  .card-banner {
+    position: relative;
+    height: 170px;
+    overflow: hidden;
+    background: var(--surface2);
+  }
+
+  .card-banner-art {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+    position: relative;
+  }
+
+  .card-banner-art::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 40%, var(--card) 100%);
+  }
+
+  .card-platform-bar {
+    position: absolute; top: .75rem; left: .75rem;
+    display: flex; gap: .4rem; z-index: 2;
+  }
+
+  .platform-chip {
+    font-family: var(--font-mono);
+    font-size: .58rem; letter-spacing: .08em; text-transform: uppercase;
+    padding: .2rem .55rem;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+  .plat-ps { background: rgba(0,112,209,.25); color: #59a6ff; border: 1px solid rgba(0,112,209,.4); }
+  .plat-xbox { background: rgba(16,124,16,.25); color: #4ade80; border: 1px solid rgba(16,124,16,.4); }
+  .plat-pc { background: rgba(255,153,0,.15); color: #fbbf24; border: 1px solid rgba(255,153,0,.3); }
+  .plat-sw { background: rgba(229,57,57,.2); color: #f87171; border: 1px solid rgba(229,57,57,.35); }
+
+  .card-hype {
+    position: absolute; top: .75rem; right: .75rem; z-index: 2;
+    font-family: var(--font-mono); font-size: .6rem;
+    background: rgba(255,214,102,.1);
+    border: 1px solid rgba(255,214,102,.3);
+    color: var(--yellow);
+    padding: .2rem .55rem; border-radius: 4px;
+  }
+
+  .card-body { padding: 1.1rem 1.25rem 1.25rem; flex: 1; display: flex; flex-direction: column; }
+
+  .card-genre {
+    font-family: var(--font-mono);
+    font-size: .6rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--violet);
+    margin-bottom: .4rem;
+  }
+
+  .card-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem; letter-spacing: .03em;
+    line-height: 1.1;
+    margin-bottom: .5rem;
+  }
+
+  .card-dev {
+    font-size: .78rem; color: var(--muted);
+    margin-bottom: .9rem;
+  }
+
+  .card-desc {
+    font-size: .8rem; color: rgba(221,225,240,.65);
+    line-height: 1.6;
+    flex: 1;
+    margin-bottom: 1rem;
+  }
+
+  .card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid var(--border);
+    padding-top: .85rem;
+  }
+
+  .release-badge {
+    font-family: var(--font-mono); font-size: .68rem; letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .release-badge.confirmed { color: var(--cyan); }
+  .release-badge.tba { color: var(--muted); }
+  .release-badge.soon {
+    color: var(--pink);
+    animation: pulse 2s ease infinite;
+  }
+
+  .score-dots { display: flex; gap: 3px; align-items: center; }
+  .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--surface2);
+    transition: background .2s;
+  }
+  .dot.filled { background: var(--cyan); }
+  .dot.half { background: linear-gradient(90deg, var(--cyan) 50%, var(--surface2) 50%); }
+
+  /* ──────────────── FEATURED ──────────────── */
+  .featured-section { padding: 0 3rem 1rem; }
+  .featured-label {
+    font-family: var(--font-mono); font-size: .65rem;
+    color: var(--pink); letter-spacing: .15em; text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: .5rem;
+  }
+  .featured-label::before {
+    content: ''; width: 6px; height: 6px;
+    border-radius: 50%; background: var(--pink);
+    animation: pulse 1.5s ease infinite;
+  }
+
+  .featured-card {
+    background: var(--card);
+    border: 1px solid rgba(255,45,120,.2);
+    border-radius: 20px;
+    overflow: hidden;
+    display: grid; grid-template-columns: 1fr 1.2fr;
+    min-height: 280px;
+    box-shadow: 0 0 60px rgba(255,45,120,.08);
+    transition: box-shadow .3s;
+  }
+  .featured-card:hover { box-shadow: 0 0 80px rgba(255,45,120,.15); }
+
+  .featured-art {
+    background: var(--surface2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 7rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .featured-art::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at center, rgba(255,45,120,.1), transparent 70%);
+  }
+
+  .featured-info {
+    padding: 2.5rem 2rem;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+
+  .featured-eyebrow {
+    font-family: var(--font-mono); font-size: .65rem;
+    letter-spacing: .15em; text-transform: uppercase;
+    color: var(--pink); margin-bottom: .75rem;
+  }
+
+  .featured-title {
+    font-family: var(--font-display);
+    font-size: 3rem; line-height: 1;
+    letter-spacing: .03em; margin-bottom: .5rem;
+  }
+
+  .featured-studio { font-size: .85rem; color: var(--muted); margin-bottom: 1rem; }
+
+  .featured-desc {
+    font-size: .85rem; color: rgba(221,225,240,.7);
+    line-height: 1.7; margin-bottom: 1.5rem;
+  }
+
+  .featured-tags { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .tag {
+    font-family: var(--font-mono); font-size: .6rem;
+    letter-spacing: .08em; text-transform: uppercase;
+    background: rgba(139,92,246,.12);
+    border: 1px solid rgba(139,92,246,.25);
+    color: var(--violet);
+    padding: .3rem .7rem; border-radius: 6px;
+  }
+
+  /* ──────────────── EMPTY ──────────────── */
+  #empty {
+    display: none;
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 5rem 2rem;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: .85rem;
+  }
+
+  /* ──────────────── FOOTER ──────────────── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  footer p { font-size: .75rem; color: var(--muted); font-family: var(--font-mono); }
+  .footer-logo { font-family: var(--font-display); font-size: 1.2rem; color: var(--muted); letter-spacing: .1em; }
+
+  /* ──────────────── ANIMATIONS ──────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(16px) scale(.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .4; }
+  }
+
+  .card:nth-child(1)  { animation-delay: .05s; }
+  .card:nth-child(2)  { animation-delay: .10s; }
+  .card:nth-child(3)  { animation-delay: .15s; }
+  .card:nth-child(4)  { animation-delay: .20s; }
+  .card:nth-child(5)  { animation-delay: .25s; }
+  .card:nth-child(6)  { animation-delay: .30s; }
+  .card:nth-child(7)  { animation-delay: .35s; }
+  .card:nth-child(8)  { animation-delay: .40s; }
+  .card:nth-child(9)  { animation-delay: .45s; }
+  .card:nth-child(10) { animation-delay: .50s; }
+
+  /* ──────────────── RESPONSIVE ──────────────── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.25rem; }
+    .hero, .filter-bar, .section-header, .games-grid, .featured-section, footer { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .featured-card { grid-template-columns: 1fr; }
+    .featured-art { height: 180px; font-size: 5rem; }
+    .hero-stats { gap: 1.5rem; }
+    .search-wrap { margin-left: 0; width: 100%; }
+    #search { width: 100%; }
+    #search:focus { width: 100%; }
+    .filter-bar { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <span class="nav-logo">NEXTPLAY</span>
+  <span class="nav-tag">Games Radar · 2026–2027</span>
+  <span class="nav-counter" id="nav-count">24 juegos</span>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-glow g1"></div>
+  <div class="hero-glow g2"></div>
+  <div class="hero-glow g3"></div>
+  <div class="hero-eyebrow">Temporada épica de lanzamientos</div>
+  <h1 class="hero-title">
+    El Futuro<br>
+    <span class="line2">Del Gaming</span>
+  </h1>
+  <p class="hero-sub">Los títulos más esperados del panorama gaming. De grandes franquicias a nuevas IPs que van a cambiar la industria para siempre.</p>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num" id="stat-total">24</span>
+      <span class="stat-label">Títulos</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">8</span>
+      <span class="stat-label">Géneros</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" style="color:var(--pink)">4</span>
+      <span class="stat-label">Plataformas</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" style="color:var(--yellow)">2</span>
+      <span class="stat-label">Años</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURED ── -->
+<section class="featured-section">
+  <div class="featured-label">Más anticipado</div>
+  <div class="featured-card">
+    <div class="featured-art">🌆</div>
+    <div class="featured-info">
+      <div class="featured-eyebrow">Rockstar Games · 2026</div>
+      <h2 class="featured-title">Grand Theft Auto VI</h2>
+      <p class="featured-studio">Rockstar North</p>
+      <p class="featured-desc">El juego más esperado de la historia vuelve a Vice City con la primera protagonista femenina de la saga y un mundo de vida abierta sin precedentes. Tráilers que rompieron récords mundiales de visualizaciones.</p>
+      <div class="featured-tags">
+        <span class="tag">Open World</span>
+        <span class="tag">Acción</span>
+        <span class="tag">PS5 / Xbox</span>
+        <span class="tag">2026</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FILTERS ── -->
+<div class="filter-bar">
+  <button class="filter-btn active" data-filter="all">Todos</button>
+  <button class="filter-btn" data-filter="2026">2026</button>
+  <button class="filter-btn" data-filter="2027">2027</button>
+  <button class="filter-btn" data-filter="accion">Acción</button>
+  <button class="filter-btn" data-filter="rpg">RPG</button>
+  <button class="filter-btn" data-filter="fps">FPS</button>
+  <button class="filter-btn" data-filter="aventura">Aventura</button>
+  <button class="filter-btn" data-filter="estrategia">Estrategia</button>
+  <button class="filter-btn" data-filter="terror">Terror</button>
+  <div class="search-wrap">
+    <input id="search" type="text" placeholder="Buscar juego..." />
+  </div>
+</div>
+
+<!-- ── GRID ── -->
+<div class="section-header">
+  <span class="section-label">Catálogo</span>
+  <span class="section-count" id="count-label">Mostrando 24 títulos</span>
+</div>
+
+<div class="games-grid" id="grid">
+  <!-- Cards rendered by JS -->
+  <div id="empty">No se encontraron juegos con ese filtro 👾</div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <span class="footer-logo">NEXTPLAY</span>
+  <p>Fechas sujetas a cambio · Información orientativa · 2026</p>
+</footer>
+
+<script>
+const games = [
+  {
+    title: "Grand Theft Auto VI",
+    dev: "Rockstar Games",
+    genre: "accion",
+    platforms: ["ps","xbox"],
+    year: 2026,
+    release: "2026",
+    releaseType: "soon",
+    emoji: "🌆",
+    hype: "🔥🔥🔥",
+    desc: "Vice City regresa con Lucia como protagonista y un mundo abierto de escala sin precedentes. El juego más esperado de la generación.",
+    score: 5
+  },
+  {
+    title: "Fable",
+    dev: "Playground Games · Xbox",
+    genre: "rpg",
+    platforms: ["xbox","pc"],
+    year: 2026,
+    release: "2026",
+    releaseType: "confirmed",
+    emoji: "🧙",
+    hype: "🔥🔥",
+    desc: "El reboot del clásico RPG de Lionhead Studios. Un mundo de fantasía humorística con decisiones morales y magia extraordinaria.",
+    score: 4
+  },
+  {
+    title: "Hollow Knight: Silksong",
+    dev: "Team Cherry",
+    genre: "aventura",
+    platforms: ["ps","xbox","pc","sw"],
+    year: 2026,
+    release: "2026",
+    releaseType: "tba",
+    emoji: "🕷️",
+    hype: "🔥🔥🔥",
+    desc: "La secuela del aclamado metroidvania. Hornet como protagonista en un nuevo reino lleno de secretos y criaturas fascinantes.",
+    score: 5
+  },
+  {
+    title: "Ninja Gaiden 4",
+    dev: "Team Ninja · Koei Tecmo",
+    genre: "accion",
+    platforms: ["ps","xbox","pc"],
+    year: 2026,
+    release: "Q1 2026",
+    releaseType: "confirmed",
+    emoji: "⚔️",
+    hype: "🔥🔥",
+    desc: "El regreso del ninja más brutal del gaming. Ryu Hayabusa vuelve con un sistema de combate renovado y acción frenética en entornos modernos.",
+    score: 4
+  },
+  {
+    title: "Perfect Dark",
+    dev: "The Initiative · Crystal Dynamics",
+    genre: "fps",
+    platforms: ["xbox","pc"],
+    year: 2026,
+    release: "2026",
+    releaseType: "tba",
+    emoji: "🔭",
+    hype: "🔥",
+    desc: "El reboot de la espía más famosa de Xbox. Conspiración corporativa y tecnología futurista en un FPS de espionaje de nueva generación.",
+    score: 3
+  },
+  {
+    title: "Death Stranding 2",
+    dev: "Kojima Productions",
+    genre: "aventura",
+    platforms: ["ps"],
+    year: 2026,
+    release: "2026",
+    releaseType: "confirmed",
+    emoji: "🌊",
+    hype: "🔥🔥",
+    desc: "Hideo Kojima regresa con On The Beach. Una aventura que desafía los géneros con nuevas mecánicas de travesía y conexión entre humanos.",
+    score: 4
+  },
+  {
+    title: "Monster Hunter Wilds",
+    dev: "Capcom",
+    genre: "accion",
+    platforms: ["ps","xbox","pc"],
+    year: 2026,
+    release: "Disponible",
+    releaseType: "confirmed",
+    emoji: "🐉",
+    hype: "🔥🔥🔥",
+    desc: "El ecosistema de caza más vivo jamás creado. Biomas dinámicos, climas extremos y monstruos que redefinen la saga.",
+    score: 5
+  },
+  {
+    title: "Mafia: The Old Country",
+    dev: "Hangar 13 · 2K Games",
+    genre: "accion",
+    platforms: ["ps","xbox","pc"],
+    year: 2026,
+    release: "2026",
+    releaseType: "confirmed",
+    emoji: "🍋",
+    hype: "🔥🔥",
+    desc: "Los orígenes de la Mafia en la Sicilia de los años 1900. Una historia de honor, violencia y tradición en un entorno de época preciosista.",
+    score: 4
+  },
+  {
+    title: "Ghost of Yōtei",
+    dev: "Sucker Punch Productions",
+    genre: "aventura",
+    platforms: ["ps"],
+    year: 2026,
+    release: "2026",
+    releaseType: "confirmed",
+    emoji: "⛩️",
+    hype: "🔥🔥",
+    desc: "Sucesor espiritual de Ghost of Tsushima. Nueva protagonista, Atsu, en el Hokkaido del período Edo con el Monte Yōtei como telón de fondo.",
+    score: 4
+  },
+  {
+    title: "Doom: The Dark Ages",
+    dev: "id Software",
+    genre: "fps",
+    platforms: ["ps","xbox","pc"],
+    year: 2026,
+    release: "Q1 2026",
+    releaseType: "confirmed",
+    emoji: "🪖",
+    hype: "🔥🔥",
+    desc: "Precuela medieval de la saga Doom. El Slayer con escudo y lanza en una guerra de proporciones épicas. Violencia baja la velocidad de la acción.",
+    score: 4
+  },
+  {
+    title: "Avowed",
+    dev: "Obsidian Entertainment",
+    genre: "rpg",
+    platforms: ["xbox","pc"],
+    year: 2026,
+    release: "Disponible",
+    releaseType: "confirmed",
+    emoji: "🌿",
+    hype: "🔥",
+    desc: "RPG de primera persona en el universo de Pillars of Eternity. Obsidian en su elemento: narrativa profunda, elecciones morales complejas y magia elemental.",
+    score: 3
+  },
+  {
+    title: "South of Midnight",
+    dev: "Compulsion Games · Xbox",
+    genre: "aventura",
+    platforms: ["xbox","pc"],
+    year: 2026,
+    release: "Disponible",
+    releaseType: "confirmed",
+    emoji: "🐊",
+    hype: "🔥🔥",
+    desc: "Una aventura de acción única ambientada en el Deep South de EEUU. Folclore americano, stop-motion y una heroína con poderes sobrenaturales.",
+    score: 4
+  },
+  {
+    title: "Borderlands 4",
+    dev: "Gearbox Software",
+    genre: "fps",
+    platforms: ["ps","xbox","pc"],
+    year: 2026,
+    release: "2026",
+    releaseType: "confirmed",
+    emoji: "🔫",
+    hype: "🔥",
+    desc: "El caótico looter-shooter de Gearbox regresa con un planeta nuevo, cazadores inéditos y billones de armas generadas proceduralmente.",
+    score: 3
+  },
+  {
+    title: "The Outer Worlds 2",
+    dev: "Obsidian Entertainment",
+    genre: "rpg",
+    platforms: ["xbox","pc"],
+    year: 2026,
+    release: "2026",
+    releaseType: "tba",
+    emoji: "🚀",
+    hype: "🔥🔥",
+    desc: "La secuela del sarcástico RPG espacial. Nueva Alcyone, nuevas colonias corporativas y el sistema de diálogo más elaborado de Obsidian.",
+    score: 4
+  },
+  {
+    title: "Resident Evil 9",
+    dev: "Capcom",
+    genre: "terror",
+    platforms: ["ps","xbox","pc"],
+    year: 2026,
+    release: "2026",
+    releaseType: "tba",
+    emoji: "🧟",
+    hype: "🔥🔥",
+    desc: "Capcom continúa la saga de terror de supervivencia. Rumores apuntan a un regreso de personajes icónicos y una ambientación completamente nueva.",
+    score: 4
+  },
+  {
+    title: "Metroid Prime 4: Beyond",
+    dev: "Retro Studios",
+    genre: "aventura",
+    platforms: ["sw"],
+    year: 2026,
+    release: "2026",
+    releaseType: "confirmed",
+    emoji: "🎯",
+    hype: "🔥🔥🔥",
+    desc: "La muy esperada secuela de la trilogía Prime. Samus regresa en su primera aventura de nueva generación tras más de 17 años de espera.",
+    score: 5
+  },
+  {
+    title: "Marathon",
+    dev: "Bungie",
+    genre: "fps",
+    platforms: ["ps","pc"],
+    year: 2026,
+    release: "2026",
+    releaseType: "confirmed",
+    emoji: "🏃",
+    hype: "🔥",
+    desc: "El extraction shooter de Bungie basado en su clásica IP de los 90. Sci-fi, gameplay competitivo y el sello característico del estudio.",
+    score: 3
+  },
+  {
+    title: "Split Fiction",
+    dev: "Hazelight Studios",
+    genre: "aventura",
+    platforms: ["ps","xbox","pc"],
+    year: 2026,
+    release: "Disponible",
+    releaseType: "confirmed",
+    emoji: "🌀",
+    hype: "🔥🔥",
+    desc: "El nuevo cooperativo del creador de It Takes Two. Dos escritoras atrapadas en sus propias historias deben escapar de una inteligencia artificial.",
+    score: 4
+  },
+  {
+    title: "Clair Obscur: Expedition 33",
+    dev: "Sandfall Interactive",
+    genre: "rpg",
+    platforms: ["ps","xbox","pc"],
+    year: 2026,
+    release: "Disponible",
+    releaseType: "confirmed",
+    emoji: "🎭",
+    hype: "🔥🔥🔥",
+    desc: "El JRPG francés que conquistó el mundo. Arte Belle Époque, combate en tiempo real y una narrativa que mezcla melancolía y épica pura.",
+    score: 5
+  },
+  {
+    title: "Mass Effect 5",
+    dev: "BioWare · EA",
+    genre: "rpg",
+    platforms: ["ps","xbox","pc"],
+    year: 2027,
+    release: "2027",
+    releaseType: "tba",
+    emoji: "🌌",
+    hype: "🔥🔥",
+    desc: "El regreso de la épica espacial de BioWare. Con Shepard confirmado de vuelta y conexiones con Andromeda, el universo Mass Effect se expande.",
+    score: 4
+  },
+  {
+    title: "Judas",
+    dev: "Ghost Story Games",
+    genre: "fps",
+    platforms: ["ps","xbox","pc"],
+    year: 2027,
+    release: "2027",
+    releaseType: "tba",
+    emoji: "🃏",
+    hype: "🔥🔥",
+    desc: "El nuevo FPS narrativo de Ken Levine, creador de BioShock. Una nave espacial en colapso, alianzas traicioneras y libertad de decisión absoluta.",
+    score: 4
+  },
+  {
+    title: "Dragon Age: Veilguard DLC",
+    dev: "BioWare · EA",
+    genre: "rpg",
+    platforms: ["ps","xbox","pc"],
+    year: 2026,
+    release: "2026",
+    releaseType: "tba",
+    emoji: "⚗️",
+    hype: "🔥",
+    desc: "Contenido adicional para el RPG de BioWare. Nuevas historias dentro del universo de Thedas con los personajes del elenco principal.",
+    score: 3
+  },
+  {
+    title: "Civilization VII",
+    dev: "Firaxis Games",
+    genre: "estrategia",
+    platforms: ["ps","xbox","pc","sw"],
+    year: 2026,
+    release: "Disponible",
+    releaseType: "confirmed",
+    emoji: "🏛️",
+    hype: "🔥🔥",
+    desc: "La nueva era de 4X. Eras históricas, líderes que evolucionan y civilizaciones que se transforman en el Civ más ambicioso hasta la fecha.",
+    score: 4
+  },
+  {
+    title: "Halo: New Blood",
+    dev: "343 Industries · Xbox",
+    genre: "fps",
+    platforms: ["xbox","pc"],
+    year: 2027,
+    release: "2027",
+    releaseType: "tba",
+    emoji: "🪖",
+    hype: "🔥",
+    desc: "Una nueva iteración de la icónica saga Halo. 343 Industries apuesta por una narrativa más íntima con personajes nuevos en el universo del UNSC.",
+    score: 3
+  }
+];
+
+const platformMap = {
+  ps: '<span class="platform-chip plat-ps">PS5</span>',
+  xbox: '<span class="platform-chip plat-xbox">Xbox</span>',
+  pc: '<span class="platform-chip plat-pc">PC</span>',
+  sw: '<span class="platform-chip plat-sw">Switch</span>'
+};
+
+function buildDots(score) {
+  let html = '<div class="score-dots">';
+  for (let i = 1; i <= 5; i++) {
+    if (i <= score) html += '<div class="dot filled"></div>';
+    else html += '<div class="dot"></div>';
+  }
+  return html + '</div>';
+}
+
+function releaseClass(t) {
+  return { confirmed: 'confirmed', soon: 'soon', tba: 'tba' }[t] || 'tba';
+}
+function releaseLabel(t, r) {
+  if (r === 'Disponible') return '✓ ' + r;
+  if (t === 'soon') return '⚡ ' + r;
+  if (t === 'confirmed') return '◉ ' + r;
+  return '○ TBA ' + r;
+}
+
+function renderCards(list) {
+  const grid = document.getElementById('grid');
+  const empty = document.getElementById('empty');
+  const existing = grid.querySelectorAll('.card');
+  existing.forEach(c => c.remove());
+
+  if (list.length === 0) {
+    empty.style.display = 'block';
+    document.getElementById('count-label').textContent = 'Sin resultados';
+    return;
+  }
+  empty.style.display = 'none';
+  document.getElementById('count-label').textContent = `Mostrando ${list.length} título${list.length !== 1 ? 's' : ''}`;
+
+  list.forEach((g, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.animationDelay = `${i * 0.05}s`;
+    card.innerHTML = `
+      <div class="card-banner">
+        <div class="card-banner-art">${g.emoji}</div>
+        <div class="card-platform-bar">${g.platforms.map(p => platformMap[p]).join('')}</div>
+        <div class="card-hype">${g.hype}</div>
+      </div>
+      <div class="card-body">
+        <div class="card-genre">${g.genre.toUpperCase()}</div>
+        <h3 class="card-title">${g.title}</h3>
+        <p class="card-dev">${g.dev}</p>
+        <p class="card-desc">${g.desc}</p>
+        <div class="card-footer">
+          <span class="release-badge ${releaseClass(g.releaseType)}">${releaseLabel(g.releaseType, g.release)}</span>
+          ${buildDots(g.score)}
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function filterGames() {
+  const activeFilter = document.querySelector('.filter-btn.active')?.dataset.filter || 'all';
+  const query = document.getElementById('search').value.toLowerCase().trim();
+
+  let result = games;
+  if (activeFilter !== 'all') {
+    if (activeFilter === '2026') result = result.filter(g => g.year === 2026);
+    else if (activeFilter === '2027') result = result.filter(g => g.year === 2027);
+    else result = result.filter(g => g.genre === activeFilter);
+  }
+  if (query) {
+    result = result.filter(g =>
+      g.title.toLowerCase().includes(query) ||
+      g.dev.toLowerCase().includes(query) ||
+      g.genre.toLowerCase().includes(query) ||
+      g.desc.toLowerCase().includes(query)
+    );
+  }
+  renderCards(result);
+}
+
+// Buttons
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filterGames();
+  });
+});
+
+// Search
+document.getElementById('search').addEventListener('input', filterGames);
+
+// Init
+renderCards(games);
+document.getElementById('nav-count').textContent = `${games.length} juegos`;
+document.getElementById('stat-total').textContent = games.length;
+</script>
+</body>
+</html>
